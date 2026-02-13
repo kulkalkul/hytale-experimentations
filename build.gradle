@@ -1,0 +1,39 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.kulkalkul'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation(files("libs/HytaleServer.jar"))
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.register('copyJarToMods', Copy) {
+    group = 'hytale'
+    description = 'Copies the built jar to run/mods directory'
+    dependsOn jar
+    from jar.archiveFile
+    into file("run/mods")
+}
+
+tasks.register('runServer', Exec) {
+    group = 'hytale'
+    description = 'Runs the Hytale server in a new command line window'
+    dependsOn copyJarToMods
+    workingDir file('run')
+    def java25Home = 'C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.1.8-hotspot'
+    environment 'JAVA_HOME', java25Home
+    environment 'PATH', java25Home + '\\bin;' + System.getenv('PATH')
+    commandLine 'cmd', '/c', 'start', 'cmd', '/k', 'run.bat'
+}
+
+build.dependsOn copyJarToMods

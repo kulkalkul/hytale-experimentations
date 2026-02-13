@@ -1,0 +1,8 @@
+{
+  "Group": "HytaleExperimentations",
+  "Name": "HytaleExperimentations",
+  "Version": "1.0",
+  "Description": "Hytale Experimentations",
+  "IncludesAssetPack": true,
+  "Main": "com.kulkalkul.Main"
+}
